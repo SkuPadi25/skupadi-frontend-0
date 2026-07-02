@@ -26,7 +26,7 @@ export function useLedger({ students, fees, discounts, levies, services, enrolme
   const ledger = useMemo(() => {
     const merged = [...generated, ...overrides];
     return merged.map(it => voidedIds.has(it.id)
-      ? { ...it, status: 'voided' }
+      ? { ...it, status: 'voided' as const }
       : it);
   }, [generated, overrides, voidedIds]);
 

@@ -46,7 +46,7 @@ interface ReportsProps {
 }
 export default function ReportsPage({ students, billFor, ledger, movements = [], matched = [], pending = [], exceptions = [], PLATFORM_FEE = 200, onNavigate, sentLog = [] }: ReportsProps) {
   const [report, setReport] = useState('collection');
-  const [toast, setToast] = useState(null);
+  const [toast, setToast] = useState<any>(null);
   function flash(m) { setToast(m); setTimeout(() => setToast(null), 2400); }
   function exportPDF() { flash('PDF generated (demo) — CSV is a live download'); }
 

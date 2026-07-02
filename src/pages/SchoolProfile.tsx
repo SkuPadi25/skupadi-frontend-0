@@ -67,9 +67,9 @@ export default function SchoolProfilePage({ profile, updateProfile, documents = 
   const canEdit = role === 'owner';
   const [op, setOp] = useState({ address: profile.address, lga: profile.lga, state: profile.state, phone: profile.phone });
   const [saved, setSaved] = useState(false);
-  const [contactChange, setContactChange] = useState(null);
-  const [toast, setToast] = useState(null);
-  const logoRef = useRef();
+  const [contactChange, setContactChange] = useState<any>(null);
+  const [toast, setToast] = useState<any>(null);
+  const logoRef = useRef<HTMLInputElement>(null);
   function flash(m) { setToast(m); setTimeout(() => setToast(null), 2600); }
 
   // Wrap re-upload to keep the audit trail + toast when a business doc is replaced.

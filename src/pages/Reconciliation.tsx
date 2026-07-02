@@ -16,7 +16,7 @@ export default function ReconciliationPage({
   matched, pending, exceptions, matchedTotal, pendingTotal, exceptionTotal,
   txnCount, matchRate, resolveException, lastRun, rerun,
 }: any) {
-  const [toast, setToast] = useState(null);
+  const [toast, setToast] = useState<any>(null);
   function flash(m) { setToast(m); setTimeout(() => setToast(null), 2400); }
 
   const canResolve = CAN.reconcileResolve(role);

@@ -25,7 +25,7 @@ export function useTermPolicy() {
   });
 
   const [activated, setActivated] = useState(true); // has the owner activated this term's policy?
-  const [requests, setRequests] = useState([
+  const [requests, setRequests] = useState<any[]>([
     // a seeded pending request to demonstrate the approval flow
     { id: 'EXC-seed-1', studentId: 'GCI/JSS3/001', studentName: 'Tobiloba Adeyemi', cls: 'JSS 3',
       valueType: 'pct', value: 100, reason: 'Staff child — father is Mr. Adeyemi, Maths teacher',

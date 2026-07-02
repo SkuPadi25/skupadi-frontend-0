@@ -17,9 +17,9 @@ interface ReceiptsProps {
 }
 export default function ReceiptsPage({ receipts = [], config, onResend, onRefund, refundedAmount, availableBalance, role }: ReceiptsProps) {
   const [search, setSearch] = useState('');
-  const [open, setOpen] = useState(null);
-  const [refunding, setRefunding] = useState(null);
-  const [toast, setToast] = useState(null);
+  const [open, setOpen] = useState<any>(null);
+  const [refunding, setRefunding] = useState<any>(null);
+  const [toast, setToast] = useState<any>(null);
   const canResend = role === 'owner' || role === 'bursar';
   const canRefund = role === 'owner';   // refunds move money OUT — owner authorises
   function flash(m) { setToast(m); setTimeout(() => setToast(null), 2600); }
@@ -31,7 +31,7 @@ export default function ReceiptsPage({ receipts = [], config, onResend, onRefund
   );
   const filtered = useMemo(() => {
     const q = search.toLowerCase();
-    return sorted.filter(r => !q || r.studentName.toLowerCase().includes(q) || r.guardian.toLowerCase().includes(q) || r.id.toLowerCase().includes(q) || r.invoiceId.toLowerCase().includes(q));
+    return sorted.filter(r => !q || (r.studentName||'').toLowerCase().includes(q) || (r.guardian||'').toLowerCase().includes(q) || (r.id||'').toLowerCase().includes(q) || (r.invoiceId||'').toLowerCase().includes(q));
   }, [sorted, search]);
 
   const total = receipts.reduce((s, r) => s + r.amount, 0);

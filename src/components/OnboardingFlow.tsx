@@ -263,7 +263,7 @@ export default function OnboardingFlow({ onEnterDashboard }: any) {
                   ['School verified (KYB)', true],
                   ['Settlement account linked', true],
                 ].map(([label, done]) => (
-                  <div key={label} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, padding: '4px 0', color: 'var(--forest-mid)' }}>✓ {label}</div>
+                  <div key={String(label)} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, padding: '4px 0', color: 'var(--forest-mid)' }}>✓ {label}</div>
                 ))}
               </div>
 

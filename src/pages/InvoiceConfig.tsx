@@ -135,7 +135,7 @@ function Line({ label, val, color, bold, indent, mono }: any) {
 
 // ── Page ─────────────────────────────────────────────────────────────────────
 export default function InvoiceConfigPage({ role, config, set, setNested, setLogo, clearLogo, students, billFor }: any) {
-  const fileRef = useRef();
+  const fileRef = useRef<HTMLInputElement>(null);
   const canEdit = CAN.operationalWrite(role);
 
   const sample = students.find(s => !['withdrawn', 'graduated'].includes(s.lifecycle)) || students[0];

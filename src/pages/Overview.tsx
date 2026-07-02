@@ -31,7 +31,7 @@ interface OverviewProps {
   tierProgress?: any;
 }
 export default function OverviewPage({ fees, students, discounts, plans, levies, transactions, setPage, services, enrolments, billFor, role, termOpen, onOpenTermWizard, simulatePayment, onSendReminder, invoices, invoiceBranding, terms = [], activeTerm, tier, tierProgress }: OverviewProps) {
-  const [viewing, setViewing] = useState(null);
+  const [viewing, setViewing] = useState<any>(null);
   const [termId, setTermId] = useState(activeTerm?.id || null);
   const selectedTerm = terms.find(t => t.id === termId) || activeTerm;
   const isActive = selectedTerm?.id === activeTerm?.id;
@@ -65,7 +65,7 @@ export default function OverviewPage({ fees, students, discounts, plans, levies,
     .slice(0, 5);
 
   const allDefaulters = enriched
-    .filter(s => s.status !== 'paid' && !['withdrawn', 'graduated'].includes(s.lifecycle))
+    .filter(s => s.status !== 'paid' && !['withdrawn', 'graduated'].includes(s.lifecycle ?? ''))
     .sort((a, b) => (b.balance - a.balance));
   const defaulters = allDefaulters.slice(0, 5);   // dashboard preview: top few, not the full list
   const moreCount = allDefaulters.length - defaulters.length;

@@ -29,9 +29,9 @@ export default function AcademicConfigPage({
   changeType, changeModel, addGroup, addClass, addSubclass, renameNode,
   deleteGroup, deleteClass, deleteSubclass,
 }: any) {
-  const [toast, setToast] = useState(null);
-  const [addClassFor, setAddClassFor] = useState(null);
-  const [addSubFor, setAddSubFor] = useState(null);
+  const [toast, setToast] = useState<any>(null);
+  const [addClassFor, setAddClassFor] = useState<any>(null);
+  const [addSubFor, setAddSubFor] = useState<any>(null);
   const [newName, setNewName] = useState('');
   const canEdit = role === 'owner';
   const hasSub = structureModel === 'class-subclass';

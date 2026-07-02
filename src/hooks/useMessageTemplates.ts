@@ -18,7 +18,7 @@ export function useMessageTemplates() {
     quietEnd: 8,
     fallbackToSms: true,   // WhatsApp → SMS on failure
   });
-  const [sentLog, setSentLog] = useState([]); // { familyKey, templateId, channel, at, delivered }
+  const [sentLog, setSentLog] = useState<any[]>([]); // { familyKey, templateId, channel, at, delivered }
 
   const updateTemplate = useCallback((id, patch) => {
     setTemplates(ts => ts.map(t => t.id === id ? { ...t, ...patch } : t));

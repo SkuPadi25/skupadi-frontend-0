@@ -33,7 +33,7 @@ export function useUsers() {
     { id: 'usr-dir',   name: 'Mr. Tunde Bakare',       email: 'director@greenfield.ng', phone: '0804 567 8901', role: 'director',   status: 'pending', lastLogin: null,                    failed: 0, locked: false },
   ]));
 
-  const [currentUserId, setCurrentUserId] = useState(null); // null = signed out
+  const [currentUserId, setCurrentUserId] = useState<any>(null); // null = signed out
 
   const currentUser = useMemo(
     () => users.find(u => u.id === currentUserId) || null,

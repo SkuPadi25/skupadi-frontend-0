@@ -23,6 +23,7 @@ export interface Student {
   name: string;
   cls: string;              // class label, e.g. 'JSS 1'
   guardian: string;
+  phone?: string;           // guardian contact phone, for messaging
   boarding: boolean;
   parentLinked: boolean;    // parent has provisioned the KYC wallet in the app
   planId?: string | null;   // payment-plan id, if any

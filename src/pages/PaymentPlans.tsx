@@ -147,8 +147,8 @@ function AssignModal({ plans, students, onSave, onClose }: any) {
 
 // ── Page ──────────────────────────────────────────────────────────────────
 export default function PaymentPlansPage({ plans, addPlan, updatePlan, deletePlan, students, bulkAssignPlans, canEdit = true }: any) {
-  const [selPlan, setSelPlan] = useState(null);
-  const [modal, setModal]     = useState(null);   // null | 'add' | 'assign' | plan obj
+  const [selPlan, setSelPlan] = useState<any>(null);
+  const [modal, setModal]     = useState<any>(null);   // null | 'add' | 'assign' | plan obj
 
   function savePlan(data) {
     if (modal === 'add') addPlan(data);

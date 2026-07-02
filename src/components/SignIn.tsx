@@ -11,14 +11,14 @@ export default function SignIn({ onSignIn, onReset, onNewSchool }: any) {
   const [mode, setMode] = useState('signin');
   const [email, setEmail] = useState('owner@greenfield.ng');
   const [password, setPassword] = useState('');
-  const [error, setError] = useState(null);
+  const [error, setError] = useState<any>(null);
   const [locked, setLocked] = useState(false);
 
   // reset flow
   const [resetEmail, setResetEmail] = useState('');
   const [code, setCode] = useState('');
   const [newPass, setNewPass] = useState('');
-  const [resetMsg, setResetMsg] = useState(null);
+  const [resetMsg, setResetMsg] = useState<any>(null);
 
   function submitSignIn() {
     setError(null);

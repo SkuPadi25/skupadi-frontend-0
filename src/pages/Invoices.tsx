@@ -126,7 +126,7 @@ function CreateInvoice({ students, billFor, invoiceFor, generateDrafts, generate
   const [filterStatus, setFilterStatus] = useState('all');
   const [selected, setSelected] = useState(() => new Set());
   const [dueDate, setDueDate] = useState('2025-04-28');
-  const [toast, setToast] = useState(null);
+  const [toast, setToast] = useState<any>(null);
 
   const rows = useMemo(() => students.map(s => {
     const bill = billFor(s);
@@ -316,7 +316,7 @@ function AllInvoices({ invoices, sendInvoice, sendAllDrafts, markViewed, simulat
   const [search, setSearch] = useState('');
   const [filterStatus, setFilterStatus] = useState('all');
   const [filterType, setFilterType] = useState('all');
-  const [open, setOpen] = useState(null);
+  const [open, setOpen] = useState<any>(null);
 
   const filtered = invoices.filter(iv => {
     const mS = iv.studentName.toLowerCase().includes(search.toLowerCase()) || iv.id.toLowerCase().includes(search.toLowerCase());
@@ -424,7 +424,7 @@ function AllInvoices({ invoices, sendInvoice, sendAllDrafts, markViewed, simulat
 // ── By-student grouped view ──────────────────────────────────────────────────
 function ByStudent({ invoices, students, sendInvoice, simulatePayment, markViewed, canEdit = true }: any) {
   const [search, setSearch] = useState('');
-  const [open, setOpen] = useState(null);
+  const [open, setOpen] = useState<any>(null);
 
   // Group invoices by student
   const groups = useMemo(() => {

@@ -122,16 +122,23 @@ export function useWallet({ kybDone = true, kycDone = true, subscriptionActive =
       .reduce((s, m) => s + m.gross, 0),
     [movements],
   );
+    type ReceivePaymentInput = {
+    amount: number;
+    label: string;
+    studentName: string;
+    invoiceId?: string | null;
+  };
 
   // ── Actions ───────────────────────────────────────────────────────────────
   // A payment arrives (from an invoice). Lands as PENDING in the ledger balance.
-  const receivePayment = useCallback(({ amount, label, studentName, invoiceId }) => {
+  const receivePayment = useCallback(({ amount, label, studentName, invoiceId }: ReceivePaymentInput)=> {
     const fee = PLATFORM_FEE;
     setMovements(prev => [{
       id: txnId(),
       type: 'payment',
       label: label || `Payment — ${studentName || 'parent'}`,
-      studentName, invoiceId,
+      studentName, 
+      invoiceId,
       gross: amount,
       fee,
       net: amount - fee,

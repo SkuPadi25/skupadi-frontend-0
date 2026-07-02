@@ -15,7 +15,7 @@ const TYPE_META = {
 
 export function BillPreviewModal({ student, bill, plan, levies, role, config, invoice, onRecordPayment, onSendReminder, onClose }: any) {
   const [tab, setTab] = useState('breakdown');
-  const [toast, setToast] = useState(null);
+  const [toast, setToast] = useState<any>(null);
   const balance = bill.total - student.paid;
   const studentLevies = levies.filter(l => (l.assignedTo || []).includes(student.id));
   const items = bill.items || [];

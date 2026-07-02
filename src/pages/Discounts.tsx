@@ -135,7 +135,7 @@ function ScholarshipModal({ students, onAdd, onClose }: any) {
           </select>
         </div>
         <div className="form-group"><label className="form-label">{valueType === 'pct' ? 'Percent off' : 'Amount off'}</label>
-          <input className="form-input" type="number" value={value} onChange={e => setValue(e.target.value)} />
+          <input className="form-input" type="number" value={value} onChange={(e) => setValue(Number(e.target.value))} />
         </div>
       </div>
       <div className="form-group"><label className="form-label">Note</label>
@@ -252,7 +252,7 @@ function RequestModal({ students, onSubmit, onClose }: any) {
           </select>
         </div>
         <div className="form-group"><label className="form-label">{valueType === 'pct' ? 'Percent off' : 'Amount off'}</label>
-          <input className="form-input" type="number" value={value} onChange={e => setValue(e.target.value)} />
+          <input className="form-input" type="number" value={value} onChange={e => setValue(Number(e.target.value))} />
         </div>
       </div>
       <div className="form-group"><label className="form-label">Reason (required)</label>

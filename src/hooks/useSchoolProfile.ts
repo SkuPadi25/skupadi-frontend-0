@@ -84,7 +84,7 @@ export function useSchoolProfile() {
   // (type, status, dates); viewing the file is a gated, logged action. A
   // re-upload goes to 'pending' and does NOT supersede the verified copy until
   // re-verified — the prior version is retained.
-  const [documents, setDocuments] = useState([
+  const [documents, setDocuments] = useState<any[]>([
     { id: 'doc-cac',    scope: 'business', type: 'CAC certificate', file: 'CAC_RC1839204.pdf', status: 'verified', uploadedAt: '2024-09-03T10:00:00Z', verifiedAt: '2024-09-03T14:00:00Z', pending: null },
     { id: 'doc-memart', scope: 'business', type: 'MEMART', file: 'MEMART_Greenfield.pdf', status: 'verified', uploadedAt: '2024-09-03T10:05:00Z', verifiedAt: '2024-09-03T14:10:00Z', pending: null },
     { id: 'doc-moe',    scope: 'business', type: 'Ministry of Education licence', optional: true, file: 'MoE_Licence_2024.pdf', status: 'verified', uploadedAt: '2024-09-05T10:00:00Z', verifiedAt: '2024-09-05T15:00:00Z', expires: '2025-12-31T00:00:00Z', pending: null },

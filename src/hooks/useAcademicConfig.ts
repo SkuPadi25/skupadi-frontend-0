@@ -52,10 +52,10 @@ function seedTree() {
  * Additive changes (new groups/classes/subclasses) and renames stay allowed;
  * deleting a node that still has students is blocked.
  */
-export function useAcademicConfig({ students = [] } = {}) {
+export function useAcademicConfig({ students = [] }: { students?: any[] } = {}) {
   const [institutionType, setInstitutionType] = useState('school');
   const [structureModel, setStructureModel] = useState('class-only'); // 'class-only' | 'class-subclass'
-  const [groups, setGroups] = useState(seedTree);
+  const [groups, setGroups] = useState<any[]>(seedTree);
 
   // Demo-only override so reviewers can experience the pre-onboarding (unlocked)
   // state even though the seed already has students.

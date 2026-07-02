@@ -181,10 +181,10 @@ export default function StudentsPage({ fees, students, addStudent, discounts, pl
   const [filterCls, setFilterCls]   = useState('all');
   const [filterStatus, setFilterStatus] = useState('all');
   const [showArchived, setShowArchived] = useState(false);
-  const [selected, setSelected]     = useState(null);
+  const [selected, setSelected]     = useState<any>(null);
   const [showAdd, setShowAdd]       = useState(false);
-  const [withdrawing, setWithdrawing] = useState(null);
-  const [menuFor, setMenuFor]       = useState(null);
+  const [withdrawing, setWithdrawing] = useState<any>(null);
+  const [menuFor, setMenuFor]       = useState<any>(null);
 
   // Enrich each student with computed bill + status — sourced from the ledger
   const enriched = useMemo(() => students.map(s => {
@@ -364,4 +364,4 @@ export default function StudentsPage({ fees, students, addStudent, discounts, pl
 const rowMenuItem = {
   display: 'block', width: '100%', textAlign: 'left', padding: '9px 14px',
   background: 'none', border: 'none', cursor: 'pointer', fontSize: 13, color: 'var(--ink)',
-};
+} as const;

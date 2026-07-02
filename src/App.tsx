@@ -233,7 +233,7 @@ export default function App() {
 
   const handleCloseTerm = useCallback(({ billed, collected }) => {
     const roster = studentState.students
-      .filter(s => !['withdrawn', 'graduated'].includes(s.lifecycle))
+      .filter(s => !['withdrawn', 'graduated'].includes(s.lifecycle ?? ''))
       .map(s => ({ ...s, total: ledgerState.billFor(s).total, balance: Math.max(0, ledgerState.billFor(s).total - s.paid) }));
     const closingLabel = termsState.activeTerm?.label || 'previous term';
     const { arrears, arrearsOut } = termsState.closeTerm({ roster, billed, collected });
@@ -312,6 +312,7 @@ export default function App() {
       walletState.receivePayment({
         amount: -refundCredit, studentName: student.name,
         label: `Refund credit — ${student.name} (withdrawal)`,
+        
       });
     }
   }, [ledgerState, studentState, walletState]);
@@ -326,6 +327,7 @@ export default function App() {
     ...levyState,
     ...serviceState,
     ...policyState,
+    discounts: policyDiscounts,
     // Approval workflow: wrap the raw policy mutations so a request notifies the
     // approvers (owner + director) and a decision notifies the requester + logs.
     submitRequest: (req: any) => {
@@ -489,7 +491,7 @@ export default function App() {
             onRefund={(receipt, p) => {
               const stu = studentState.students.find(s => s.id === receipt.studentId);
               const cn = refundState.issue({ receiptId: receipt.id, studentId: receipt.studentId, studentName: receipt.studentName, guardian: receipt.guardian, cls: receipt.cls, amount: p.amount, method: p.method, reason: p.reason, note: p.note, authorisedBy: currentUser?.name || 'Owner' });
-              if (p.method === 'cash') walletState.refund({ amount: p.amount, studentName: receipt.studentName, receiptId: receipt.id });
+              if (p.method === 'cash') walletState.refund({ amount: p.amount, studentName: receipt.studentName, receiptId: receipt.id,label: `Cash refund — ${receipt.studentName}`, });
               if (stu) studentState.updateStudent(stu.id, { paid: Math.max(0, (stu.paid || 0) - p.amount) });
               auditState.log('payment', `Refund authorised (${p.reasonLabel})`, `${fmt(p.amount)} · ${receipt.studentName} · ${p.methodLabel} · ${cn.id}`, currentUser?.name || 'Owner');
               notifState.push({ kind: 'payment', audience: ['owner', 'bursar', 'accountant'], link: 'receipts', title: 'Refund authorised', body: `${fmt(p.amount)} ${p.method === 'cash' ? 'refunded to' : 'credited for'} ${receipt.guardian} (${receipt.studentName}).` });

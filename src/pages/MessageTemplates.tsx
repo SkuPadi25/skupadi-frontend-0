@@ -60,7 +60,7 @@ function Preview({ channel, subject, body, ctx }: any) {
 
 // ── A single editable template card ──────────────────────────────────────────
 function TemplateCard({ tpl, canEdit, onChange }: any) {
-  const bodyRef = useRef();
+  const bodyRef = useRef<HTMLTextAreaElement>(null);
   const ctx = sampleContext(tpl.offset);
   const unknown = unknownVars(tpl.body);
 

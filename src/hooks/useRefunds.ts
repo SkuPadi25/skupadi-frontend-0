@@ -29,7 +29,7 @@ export const REFUND_METHODS = [
  * now or is held as account credit for next term.
  */
 export function useRefunds() {
-  const [notes, setNotes] = useState<CreditNote[]>([]);
+  const [notes, setNotes] = useState<any[]>([]);
 
   const issue = useCallback(({ receiptId, studentId, studentName, guardian, cls, amount, method, reason, note, authorisedBy }) => {
     const record = {

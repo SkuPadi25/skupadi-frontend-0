@@ -17,7 +17,7 @@ function timeAgo(iso) {
 export default function OutboxPage({ messages = [], stats = {} }: any) {
   const [channel, setChannel] = useState('all');
   const [status, setStatus] = useState('all');
-  const [open, setOpen] = useState(null);
+  const [open, setOpen] = useState<any>(null);
 
   const filtered = useMemo(() => (messages as any[]).filter((m: any) =>
     (channel === 'all' || m.channel === channel) &&

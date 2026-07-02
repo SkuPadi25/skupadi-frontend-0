@@ -170,12 +170,12 @@ export default function ServicesPage({
 }: any) {
   const canEdit = CAN.operationalWrite(role);
   const [tab, setTab]           = useState('catalogue');
-  const [modal, setModal]       = useState(null);   // null | 'add' | svc obj
-  const [enrolModal, setEnrolModal] = useState(null); // null | student obj
-  const [assignFor, setAssignFor] = useState(null);   // service being assigned
-  const [toast, setToast] = useState(null);
+  const [modal, setModal]       = useState<any>(null);   // null | 'add' | svc obj
+  const [enrolModal, setEnrolModal] = useState<any>(null); // null | student obj
+  const [assignFor, setAssignFor] = useState<any>(null);   // service being assigned
+  const [toast, setToast] = useState<any>(null);
   const flashToast = (m) => { setToast(m); setTimeout(() => setToast(null), 2600); };
-  const [delConfirm, setDelConfirm] = useState(null);
+  const [delConfirm, setDelConfirm] = useState<any>(null);
   const [filterCat, setFilterCat]   = useState('all');
 
   // ── Stats ────────────────────────────────────────────────────────────────

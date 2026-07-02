@@ -153,4 +153,4 @@ export function Topbar({ title, subtitle, role, currentUser, notifications, onNa
 const menuItem = {
   display: 'block', width: '100%', textAlign: 'left', padding: '10px 14px',
   background: 'none', border: 'none', cursor: 'pointer', fontSize: 13, color: 'var(--ink)',
-};
+} as const;

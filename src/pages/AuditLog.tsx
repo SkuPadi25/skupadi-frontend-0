@@ -31,7 +31,7 @@ export default function AuditLogPage({ events = [] }: any) {
   const [actor, setActor] = useState('all');
   const [search, setSearch] = useState('');
 
-  const actors = useMemo(() => [...new Set(events.map(e => e.actor))], [events]);
+  const actors = useMemo(() => [...new Set<string>(events.map((e: any) => e.actor))], [events]);
 
   const filtered = useMemo(() => events.filter(e => {
     const mC = cat === 'all' || e.cat === cat;
@@ -46,7 +46,7 @@ export default function AuditLogPage({ events = [] }: any) {
   // Group the CURRENT PAGE by day for the timeline (full set stays in `filtered`
   // for export and counts).
   const groups = useMemo(() => {
-    const m = {};
+    const m: Record<string, any[]> = {};
     pg.pageItems.forEach(e => { const k = dayLabel(e.at); (m[k] = m[k] || []).push(e); });
     return Object.entries(m);
   }, [pg.pageItems]);

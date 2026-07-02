@@ -52,7 +52,7 @@ function InviteModal({ seatsLeft, roleLabels, onInvite, onClose }: any) {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [role, setRole] = useState('bursar');
-  const [err, setErr] = useState(null);
+  const [err, setErr] = useState<string | null>(null);
 
   function submit() {
     if (!name.trim() || !phone.trim()) { setErr('Name and phone are required.'); return; }
@@ -211,11 +211,11 @@ function ActivitySessionsTab({ events = [], users = [], sessions = [], roleLabel
   const [actor, setActor] = useState('all');
   const [cat, setCat] = useState('all');
   const [range, setRange] = useState('all');
-  const [expandedUser, setExpandedUser] = useState(null);
+  const [expandedUser, setExpandedUser] = useState<any>(null);
 
   function inRange(at) {
     if (range === 'all') return true;
-    const days = { '24h': 1, '7d': 7, '30d': 30 }[range];
+    const days = ({ '24h': 1, '7d': 7, '30d': 30 } as Record<string, number>)[range] ?? 3650;
     return new Date(at) >= new Date(Date.now() - days * 86400000);
   }
 
@@ -225,7 +225,7 @@ function ActivitySessionsTab({ events = [], users = [], sessions = [], roleLabel
     inRange(e.at)
   );
 
-  const actors = [...new Set(events.map(e => e.actor))];
+  const actors = [...new Set(events.map((e: any) => e.actor))] as string[];
 
   function sessionsFor(userId) { return sessions.filter(s => s.userId === userId); }
 
@@ -332,7 +332,7 @@ export default function UserManagementPage({
   events = [], sessions = [], onRevokeSession, onRevokeAllSessions, onAudit,
 }: any) {
   const [invite, setInvite] = useState(false);
-  const [confirmRemove, setConfirmRemove] = useState(null);
+  const [confirmRemove, setConfirmRemove] = useState<any>(null);
   const [tab, setTab] = useState('users');
   const [safeToggles, setSafeToggles] = useState<any>({});
   const toggleSafe = (label) => setSafeToggles(s => ({ ...s, [label]: s[label] === false ? true : false }));

@@ -13,11 +13,11 @@ export default function StudentImportWizard({
   students, termOpen, onCommit, onClose,
 }: any) {
   const [step, setStep] = useState(0);
-  const [rawRows, setRawRows] = useState(null);   // parsed CSV (incl header)
+  const [rawRows, setRawRows] = useState<any>(null);   // parsed CSV (incl header)
   const [fileName, setFileName] = useState('');
   const [mapping, setMapping] = useState<any>({});      // fieldKey -> col index
   const [classMap, setClassMap] = useState<any>({});    // rawClass -> realClass
-  const [committed, setCommitted] = useState(null);
+  const [committed, setCommitted] = useState<any>(null);
 
   const hasSub = structureModel === 'class-subclass';
   const fields = IMPORT_FIELDS.filter(f => !f.modelOnly || f.modelOnly === structureModel);
@@ -80,7 +80,7 @@ export default function StudentImportWizard({
   // ── Distinct class values + their auto-match ──────────────────────────────
   const distinctClasses = useMemo(() => {
     if (mapping.cls == null) return [];
-    const set = new Set(dataRows.map(r => (r[mapping.cls] || '').trim()).filter(Boolean));
+    const set = new Set<string>(dataRows.map((r: any) => (r[mapping.cls] || '').trim()).filter(Boolean));
     return [...set];
   }, [dataRows, mapping.cls]);
 

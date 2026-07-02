@@ -13,8 +13,8 @@ export default function RemindersPage({
 }: any) {
   const canSend = CAN.operationalWrite(role);
   const [simDays, setSimDays] = useState(7);  // simulate "today" = due + N days
-  const [preview, setPreview] = useState(null);
-  const [toast, setToast] = useState(null);
+  const [preview, setPreview] = useState<any>(null);
+  const [toast, setToast] = useState<any>(null);
   function flash(m) { setToast(m); setTimeout(() => setToast(null), 2600); }
 
   // Evaluate the schedule as of the simulated "today"

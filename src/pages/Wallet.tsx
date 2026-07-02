@@ -314,7 +314,7 @@ function WithdrawModal({ available, tierFor, computePayoutFees, verifyPin, onCon
             <Field label="Account number" value={beneficiary.account} />
             <Field label="Bank" value={beneficiary.bank} />
           </div>
-          <div style={{ margintop: 12, marginTop: 12, background: 'var(--bg)', borderRadius: 8, padding: '10px 14px', fontSize: 13, display: 'flex', justifyContent: 'space-between' }}>
+          <div style={{ marginTop: 12, background: 'var(--bg)', borderRadius: 8, padding: '10px 14px', fontSize: 13, display: 'flex', justifyContent: 'space-between' }}>
             <span style={{ color: 'var(--muted)' }}>Sending</span>
             <strong>{fmt(fees.amount)}</strong>
           </div>

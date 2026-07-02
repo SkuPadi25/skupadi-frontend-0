@@ -80,7 +80,7 @@ export function CollectionProgress({ billed, collected }: any) {
  * We accumulate into a running total and plot against the billed ceiling.
  */
 export function CollectionsOverTime({ payments = [], billed = 0 }: any) {
-  const [hover, setHover] = useState(null);
+  const [hover, setHover] = useState<any>(null);
 
   const series = useMemo(() => {
     const sorted = [...payments].filter(p => p.date && p.amount > 0).sort((a, b) => +new Date(a.date) - +new Date(b.date));
@@ -163,7 +163,7 @@ export function CollectionsOverTime({ payments = [], billed = 0 }: any) {
  * (billed amounts per invoice type). Makes the Stage-2 split visible.
  */
 export function RevenueByType({ essential = 0, services = 0, levy = 0 }: any) {
-  const [hover, setHover] = useState(null);
+  const [hover, setHover] = useState<any>(null);
   const total = essential + services + levy;
 
   if (total <= 0) {

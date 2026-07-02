@@ -32,7 +32,7 @@ function simulateDelivery(channel, phone) {
  * caller's sent-key where relevant; here we log every dispatch attempt.
  */
 export function useOutbox({ fallbackToSms = true } = {}) {
-  const [messages, setMessages] = useState([]);
+  const [messages, setMessages] = useState<any[]>([]);
 
   // Dispatch one message. Returns the final record.
   const send = useCallback(({ to, phone, channel, subject, body, kind = 'manual', meta = {} }) => {

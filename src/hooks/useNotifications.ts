@@ -9,11 +9,21 @@ export const NOTIF_KINDS = {
   exception:   { icon: 'warning', tone: 'coral'  },  // reconciliation exception
   approval:    { icon: 'edit', tone: 'amber'  },  // something awaiting approval
   payment:     { icon: 'money', tone: 'green'  },  // money received
+  payout:    { icon: 'wallet', tone: 'green' }, 
   user:        { icon: 'user', tone: 'sky'    },  // user/account change
   student:     { icon: 'student', tone: 'purple' },  // enrolment / lifecycle
   system:      { icon: 'bell', tone: 'gray'   },  // term-open, imports, general
 };
-
+type Notification = {
+  id: string;
+  kind: keyof typeof NOTIF_KINDS;
+  audience: string[];
+  title: string;
+  body: string;
+  link: string | null;
+  at: string;
+  read: boolean;
+};
 /**
  * useNotifications — the in-app staff feed (system → staff).
  *
@@ -22,7 +32,7 @@ export const NOTIF_KINDS = {
  * user's role. Distinct from outbound parent messaging.
  */
 export function useNotifications({ role }) {
-  const [items, setItems] = useState(() => ([
+  const [items, setItems] = useState<Notification[]>([
     { id: 'n1', kind: 'exception', audience: ['owner', 'accountant'], link: 'reconciliation',
       title: 'Reconciliation exception', body: 'A ₦230,000 payment was recorded but the bank file shows no settlement.', at: '2026-06-24T06:05:00Z', read: false },
     { id: 'n2', kind: 'approval', audience: ['owner'], link: 'discounts',
@@ -33,7 +43,7 @@ export function useNotifications({ role }) {
       title: 'Payment received', body: '₦255,000 received from the Okonkwo family.', at: '2026-06-23T11:20:00Z', read: true },
     { id: 'n5', kind: 'system', audience: ['owner'], link: null,
       title: 'New term not opened', body: 'You haven’t opened the current term. Open it to generate bills.', at: '2026-06-22T08:00:00Z', read: true },
-  ]));
+  ]);
 
   // Role-filtered feed, newest first
   const feed = useMemo(
@@ -45,7 +55,14 @@ export function useNotifications({ role }) {
 
   const unread = useMemo(() => feed.filter(n => !n.read).length, [feed]);
 
-  const push = useCallback(({ kind, audience, title, body, link = null }) => {
+  const push = useCallback(
+  ({
+    kind,
+    audience,
+    title,
+    body,
+    link = null,
+  }: Omit<Notification, "id" | "at" | "read">) => {
     setItems(prev => [{ id: nid(), kind, audience, title, body, link, at: now(), read: false }, ...prev]);
   }, []);
 

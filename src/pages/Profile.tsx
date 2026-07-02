@@ -15,10 +15,10 @@ import DocumentsList from '../components/DocumentsList';
 export default function ProfilePage({ currentUser, roleLabels, changePassword, updateContact, documents = [], onReupload, onViewDoc, onAudit, kyc }: any) {
   const u = currentUser;
   const [pwModal, setPwModal] = useState(false);
-  const [contactModal, setContactModal] = useState(null); // 'email' | 'phone'
-  const [toast, setToast] = useState(null);
-  const [photo, setPhoto] = useState(null);
-  const fileRef = useRef();
+  const [contactModal, setContactModal] = useState<any>(null); // 'email' | 'phone'
+  const [toast, setToast] = useState<any>(null);
+  const [photo, setPhoto] = useState<any>(null);
+  const fileRef = useRef<HTMLInputElement>(null);
 
   function onPhoto(e) {
     const f = e.target.files?.[0];
@@ -175,7 +175,7 @@ function PasswordModal({ userId, changePassword, onDone, onClose }: any) {
   const [current, setCurrent] = useState('');
   const [next, setNext] = useState('');
   const [confirm, setConfirm] = useState('');
-  const [err, setErr] = useState(null);
+  const [err, setErr] = useState<any>(null);
 
   function submit() {
     setErr(null);

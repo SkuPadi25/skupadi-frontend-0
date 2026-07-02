@@ -72,10 +72,10 @@ interface ExtraChargesProps {
 }
 export default function ExtraChargesPage({ levies, addLevy, updateLevy, deleteLevy, setLevyAssignment, issueLevy, students, role }: ExtraChargesProps) {
   const canEdit = CAN.operationalWrite(role);
-  const [modal, setModal]       = useState(null);   // null | 'add' | levy obj
-  const [delConfirm, setDelConfirm] = useState(null);
-  const [assignFor, setAssignFor] = useState(null); // levy being assigned
-  const [toast, setToast] = useState(null);
+  const [modal, setModal]       = useState<any>(null);   // null | 'add' | levy obj
+  const [delConfirm, setDelConfirm] = useState<any>(null);
+  const [assignFor, setAssignFor] = useState<any>(null); // levy being assigned
+  const [toast, setToast] = useState<any>(null);
   const flashToast = (m) => { setToast(m); setTimeout(() => setToast(null), 2600); };
 
   function save(data) {

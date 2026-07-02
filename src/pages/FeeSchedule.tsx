@@ -114,8 +114,8 @@ function FeeModal({ initial, onSave, onClose }: any) {
 // ── Page ──────────────────────────────────────────────────────────────────
 export default function FeeSchedulePage({ fees, addFee, updateFee, deleteFee, canEdit = true }: any) {
   const [tab, setTab]             = useState('items');
-  const [modal, setModal]         = useState(null);   // null | 'add' | fee obj
-  const [delConfirm, setDelConfirm] = useState(null);
+  const [modal, setModal]         = useState<any>(null);   // null | 'add' | fee obj
+  const [delConfirm, setDelConfirm] = useState<any>(null);
   const [showBoarding, setShowBoarding] = useState(false);
 
   function save(data) {
